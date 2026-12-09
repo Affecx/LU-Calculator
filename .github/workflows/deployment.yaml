@@ -52,7 +52,7 @@ jobs:
           podman save --format docker-archive --output calculator-image.tar "$IMAGE"
           sha256sum calculator-source.zip calculator-image.tar > SHA256SUMS
       
-      -name: Add artifacts to the existing release
+      - name: Add artifacts to the existing release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.VERSION }}
